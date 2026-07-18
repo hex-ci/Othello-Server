@@ -1,6 +1,6 @@
 <?php
 
-// °²È« Ä£ÐÍ
+// å®‰å…¨ æ¨¡åž‹
 
 class Security_model extends Model
 {
@@ -9,7 +9,7 @@ class Security_model extends Model
         parent::Model();
     }
 
-	// ´´½¨¹«¹²°²È«×Ö·û´®
+	// åˆ›å»ºå…¬å…±å®‰å…¨å­—ç¬¦ä¸²
 	function makeCommonPassword()
 	{
 		$Security1 = '';
@@ -24,7 +24,7 @@ class Security_model extends Model
 			$Security2 .= chr(mt_rand(48, 122));
 		}
 
-		// ÇåÀí 120 ÃëÒÔÇ°µÄ°²È«Âë
+		// æ¸…ç† 120 ç§’ä»¥å‰çš„å®‰å…¨ç 
 		$this->db->delete('security', array('DATE_ADD(MakeDate,INTERVAL 120 SECOND)<' => date('Y-m-d H:i:s')));
 
 		$data = array(
@@ -41,7 +41,7 @@ class Security_model extends Model
 		return $ret;
 	}
 
-	// ¼ì²é¹«¹²°²È«×Ö·û´®
+	// æ£€æŸ¥å…¬å…±å®‰å…¨å­—ç¬¦ä¸²
 	function checkCommonPassword($id, $text)
 	{
 		$this->db->select('*')->from('security')->where('id', $id);

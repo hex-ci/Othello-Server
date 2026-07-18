@@ -1,6 +1,6 @@
 <?php
 
-// Æå¾Ö¿ØÖÆÆ÷
+// æ£‹å±€æ§åˆ¶å™¨
 class Table extends MY_Controller {
 
 	function __construct()
@@ -13,7 +13,7 @@ class Table extends MY_Controller {
 		$this->load->view('welcome_message');
 	}
 
-	// ´´½¨Æå¾Ö
+	// åˆ›å»ºæ£‹å±€
 	function create()
 	{
 		$this->load->library('form_validation');
@@ -24,16 +24,16 @@ class Table extends MY_Controller {
 		{
 			$this->form_validation->set_rules('style', 'style', 'trim|required');
 			$this->form_validation->set_rules('ver', 'ver', 'trim|required|integer');
-			$this->form_validation->set_rules('username', 'ÓÃ»§Ãû', 'trim|required|min_length[3]|max_length[15]');
-			$this->form_validation->set_rules('password', 'ÃÜÂë', 'trim|required|min_length[32]|max_length[32]');
-			$this->form_validation->set_rules('creator', '´´½¨Õß', 'trim|required|min_length[3]|max_length[15]');
-			$this->form_validation->set_rules('nickname', 'êÇ³Æ', 'trim|max_length[15]');
-			$this->form_validation->set_rules('name', 'Æå¾ÖÃû', 'trim|required|min_length[1]|max_length[15]');
-			$this->form_validation->set_rules('type', 'Æå¾ÖÀàĞÍ', 'trim|required|integer');
-			$this->form_validation->set_rules('timer', 'Æå¾Ö¼ÆÊ±Æ÷', 'trim|required|integer');
-			$this->form_validation->set_rules('level', '½ú¼¶', 'trim|required|integer');
+			$this->form_validation->set_rules('username', 'ç”¨æˆ·å', 'trim|required|min_length[3]|max_length[15]');
+			$this->form_validation->set_rules('password', 'å¯†ç ', 'trim|required|min_length[32]|max_length[32]');
+			$this->form_validation->set_rules('creator', 'åˆ›å»ºè€…', 'trim|required|min_length[3]|max_length[15]');
+			$this->form_validation->set_rules('nickname', 'æ˜µç§°', 'trim|max_length[15]');
+			$this->form_validation->set_rules('name', 'æ£‹å±€å', 'trim|required|min_length[1]|max_length[15]');
+			$this->form_validation->set_rules('type', 'æ£‹å±€ç±»å‹', 'trim|required|integer');
+			$this->form_validation->set_rules('timer', 'æ£‹å±€è®¡æ—¶å™¨', 'trim|required|integer');
+			$this->form_validation->set_rules('level', 'æ™‹çº§', 'trim|required|integer');
 			$this->form_validation->set_rules('lanip', 'IP', 'trim|max_length[15]');
-			$this->form_validation->set_rules('port', '¶Ë¿Ú', 'trim|required|integer');
+			$this->form_validation->set_rules('port', 'ç«¯å£', 'trim|required|integer');
 
 			if ($this->form_validation->run() == FALSE)
 			{
@@ -44,19 +44,19 @@ class Table extends MY_Controller {
 
 			if (!$this->user_model->checkServerPassword($get['username'], $get['style']))
 			{
-				$this->form_validation->set_error_string('·Ç·¨·ÃÎÊ£¡');
+				$this->form_validation->set_error_string('éæ³•è®¿é—®ï¼');
 				throw new Exception();
 			}
 
 			if (!$this->checkVersion($get['ver']))
 			{
-				$this->form_validation->set_error_string('¶Ô²»Æğ£¡ÄúµÄÈí¼ş°æ±¾¹ıµÍ£¬ÇëµÇÂ½ĞÒ¸£¼ÒÔ°BBS£¬ÏÂÔØ×îĞÂ°æ±¾£¡ÍøÖ·£ºhttp://bbs.ourhf.com');
+				$this->form_validation->set_error_string('å¯¹ä¸èµ·ï¼æ‚¨çš„è½¯ä»¶ç‰ˆæœ¬è¿‡ä½ï¼Œè¯·ç™»é™†å¹¸ç¦å®¶å›­BBSï¼Œä¸‹è½½æœ€æ–°ç‰ˆæœ¬ï¼ç½‘å€ï¼šhttp://bbs.ourhf.com');
 				throw new Exception();
 			}
 
 			if (!$this->user_model->checkUser($get['creator'], $get['password']))
 			{
-				$this->form_validation->set_error_string('ÄúÎŞÈ¨´´½¨Æå¾Ö£¡');
+				$this->form_validation->set_error_string('æ‚¨æ— æƒåˆ›å»ºæ£‹å±€ï¼');
 				throw new Exception();
 			}
 
@@ -83,7 +83,7 @@ class Table extends MY_Controller {
 			else
 			{
 				$this->OutputStatus = STATUS_ERROR;
-				$this->OutputArray = '¶Ô²»Æğ£¡´ËÆå¾ÖÒÑ¾­´æÔÚ£¡ÇëÖØĞÂ½¨Á¢£¡';
+				$this->OutputArray = 'å¯¹ä¸èµ·ï¼æ­¤æ£‹å±€å·²ç»å­˜åœ¨ï¼è¯·é‡æ–°å»ºç«‹ï¼';
 			}
 		}
 		catch (Exception $e)
@@ -94,7 +94,7 @@ class Table extends MY_Controller {
 		$this->loadView('output');
 	}
 
-	// »ñÈ¡Æå¾ÖÁĞ±í
+	// è·å–æ£‹å±€åˆ—è¡¨
 	function get()
 	{
 		$this->load->library('form_validation');
@@ -105,7 +105,7 @@ class Table extends MY_Controller {
 		{
 			$this->form_validation->set_rules('style', 'style', 'trim|required');
 			$this->form_validation->set_rules('ver', 'ver', 'trim|required|integer');
-			$this->form_validation->set_rules('username', 'ÓÃ»§Ãû', 'trim|required|min_length[3]|max_length[15]');
+			$this->form_validation->set_rules('username', 'ç”¨æˆ·å', 'trim|required|min_length[3]|max_length[15]');
 
 			if ($this->form_validation->run() == FALSE)
 			{
@@ -116,13 +116,13 @@ class Table extends MY_Controller {
 
 			if (!$this->user_model->checkServerPassword($get['username'], $get['style']))
 			{
-				$this->form_validation->set_error_string('·Ç·¨·ÃÎÊ£¡');
+				$this->form_validation->set_error_string('éæ³•è®¿é—®ï¼');
 				throw new Exception();
 			}
 
 			if (!$this->checkVersion($get['ver']))
 			{
-				$this->form_validation->set_error_string('¶Ô²»Æğ£¡ÄúµÄÈí¼ş°æ±¾¹ıµÍ£¬Çë·ÃÎÊĞÒ¸£¼ÒÔ°BBS£¬ÏÂÔØ×îĞÂ°æ±¾£¡ÍøÖ·£ºhttp://www.ourhf.com');
+				$this->form_validation->set_error_string('å¯¹ä¸èµ·ï¼æ‚¨çš„è½¯ä»¶ç‰ˆæœ¬è¿‡ä½ï¼Œè¯·è®¿é—®å¹¸ç¦å®¶å›­BBSï¼Œä¸‹è½½æœ€æ–°ç‰ˆæœ¬ï¼ç½‘å€ï¼šhttp://www.ourhf.com');
 				throw new Exception();
 			}
 
@@ -153,7 +153,7 @@ class Table extends MY_Controller {
 			else
 			{
 				$this->OutputStatus = STATUS_NONE;
-				$this->OutputArray = 'Ã»ÓĞÆå¾Ö£¡';
+				$this->OutputArray = 'æ²¡æœ‰æ£‹å±€ï¼';
 			}
 		}
 		catch (Exception $e)
@@ -164,7 +164,7 @@ class Table extends MY_Controller {
 		$this->loadView('output');
 	}
 
-	// ¼ÓÈëÆå¾Ö
+	// åŠ å…¥æ£‹å±€
 	function join()
 	{
 		$this->load->library('form_validation');
@@ -175,11 +175,11 @@ class Table extends MY_Controller {
 		{
 			$this->form_validation->set_rules('style', 'style', 'trim|required');
 			$this->form_validation->set_rules('ver', 'ver', 'trim|required|integer');
-			$this->form_validation->set_rules('username', 'ÓÃ»§Ãû', 'trim|required|min_length[3]|max_length[15]');
-			$this->form_validation->set_rules('password', 'ÃÜÂë', 'trim|required|min_length[32]|max_length[32]');
-			$this->form_validation->set_rules('name', 'Æå¾ÖÃû', 'trim|required|min_length[1]|max_length[15]');
-			$this->form_validation->set_rules('visitor', '·ÃÎÊÕß', 'trim|required|min_length[3]|max_length[15]');
-			$this->form_validation->set_rules('nickname', 'êÇ³Æ', 'trim|max_length[15]');
+			$this->form_validation->set_rules('username', 'ç”¨æˆ·å', 'trim|required|min_length[3]|max_length[15]');
+			$this->form_validation->set_rules('password', 'å¯†ç ', 'trim|required|min_length[32]|max_length[32]');
+			$this->form_validation->set_rules('name', 'æ£‹å±€å', 'trim|required|min_length[1]|max_length[15]');
+			$this->form_validation->set_rules('visitor', 'è®¿é—®è€…', 'trim|required|min_length[3]|max_length[15]');
+			$this->form_validation->set_rules('nickname', 'æ˜µç§°', 'trim|max_length[15]');
 
 			if ($this->form_validation->run() == FALSE)
 			{
@@ -190,19 +190,19 @@ class Table extends MY_Controller {
 
 			if (!$this->user_model->checkServerPassword($get['username'], $get['style']))
 			{
-				$this->form_validation->set_error_string('·Ç·¨·ÃÎÊ£¡');
+				$this->form_validation->set_error_string('éæ³•è®¿é—®ï¼');
 				throw new Exception();
 			}
 
 			if (!$this->checkVersion($get['ver']))
 			{
-				$this->form_validation->set_error_string('¶Ô²»Æğ£¡ÄúµÄÈí¼ş°æ±¾¹ıµÍ£¬ÇëµÇÂ½ĞÒ¸£¼ÒÔ°BBS£¬ÏÂÔØ×îĞÂ°æ±¾£¡ÍøÖ·£ºhttp://bbs.ourhf.com');
+				$this->form_validation->set_error_string('å¯¹ä¸èµ·ï¼æ‚¨çš„è½¯ä»¶ç‰ˆæœ¬è¿‡ä½ï¼Œè¯·ç™»é™†å¹¸ç¦å®¶å›­BBSï¼Œä¸‹è½½æœ€æ–°ç‰ˆæœ¬ï¼ç½‘å€ï¼šhttp://bbs.ourhf.com');
 				throw new Exception();
 			}
 
 			if (!$this->user_model->checkUser($get['visitor'], $get['password']))
 			{
-				$this->form_validation->set_error_string('ÄúÎŞÈ¨¼ÓÈëÆå¾Ö£¡');
+				$this->form_validation->set_error_string('æ‚¨æ— æƒåŠ å…¥æ£‹å±€ï¼');
 				throw new Exception();
 			}
 
@@ -211,12 +211,12 @@ class Table extends MY_Controller {
 			if ($result === false)
 			{
 				$this->OutputStatus = STATUS_ERROR;
-				$this->OutputArray = '¶Ô²»Æğ£¡' . $get['visitor'] . ' ÒÑ¼ÓÈë´ËÆå¾Ö£¡ÇëÖØĞÂÑ¡ÔñÆäËüÆå¾Ö£¡';
+				$this->OutputArray = 'å¯¹ä¸èµ·ï¼' . $get['visitor'] . ' å·²åŠ å…¥æ­¤æ£‹å±€ï¼è¯·é‡æ–°é€‰æ‹©å…¶å®ƒæ£‹å±€ï¼';
 			}
 			elseif (empty($result))
 			{
 				$this->OutputStatus = STATUS_ERROR;
-				$this->OutputArray = '¶Ô²»Æğ£¡´ËÆå¾Ö²»´æÔÚ£¡ÇëÖØĞÂÑ¡Ôñ£¡';
+				$this->OutputArray = 'å¯¹ä¸èµ·ï¼æ­¤æ£‹å±€ä¸å­˜åœ¨ï¼è¯·é‡æ–°é€‰æ‹©ï¼';
 			}
 			else
 			{
@@ -245,7 +245,7 @@ class Table extends MY_Controller {
 		$this->loadView('output');
 	}
 
-	// ×Ô¶¯¼ÓÈëÆå¾Ö
+	// è‡ªåŠ¨åŠ å…¥æ£‹å±€
 	function autojoin()
 	{
 		$this->load->library('form_validation');
@@ -256,8 +256,8 @@ class Table extends MY_Controller {
 		{
 			$this->form_validation->set_rules('style', 'style', 'trim|required');
 			$this->form_validation->set_rules('ver', 'ver', 'trim|required|integer');
-			$this->form_validation->set_rules('username', 'ÓÃ»§Ãû', 'trim|required|min_length[3]|max_length[15]');
-			$this->form_validation->set_rules('password', 'ÃÜÂë', 'trim|required|min_length[32]|max_length[32]');
+			$this->form_validation->set_rules('username', 'ç”¨æˆ·å', 'trim|required|min_length[3]|max_length[15]');
+			$this->form_validation->set_rules('password', 'å¯†ç ', 'trim|required|min_length[32]|max_length[32]');
 
 			if ($this->form_validation->run() == FALSE)
 			{
@@ -268,19 +268,19 @@ class Table extends MY_Controller {
 
 			if (!$this->user_model->checkServerPassword($get['username'], $get['style']))
 			{
-				$this->form_validation->set_error_string('·Ç·¨·ÃÎÊ£¡');
+				$this->form_validation->set_error_string('éæ³•è®¿é—®ï¼');
 				throw new Exception();
 			}
 
 			if (!$this->checkVersion($get['ver']))
 			{
-				$this->form_validation->set_error_string('¶Ô²»Æğ£¡ÄúµÄÈí¼ş°æ±¾¹ıµÍ£¬ÇëµÇÂ½ĞÒ¸£¼ÒÔ°BBS£¬ÏÂÔØ×îĞÂ°æ±¾£¡ÍøÖ·£ºhttp://bbs.ourhf.com');
+				$this->form_validation->set_error_string('å¯¹ä¸èµ·ï¼æ‚¨çš„è½¯ä»¶ç‰ˆæœ¬è¿‡ä½ï¼Œè¯·ç™»é™†å¹¸ç¦å®¶å›­BBSï¼Œä¸‹è½½æœ€æ–°ç‰ˆæœ¬ï¼ç½‘å€ï¼šhttp://bbs.ourhf.com');
 				throw new Exception();
 			}
 
 			if (!$this->user_model->checkUser($get['username'], $get['password']))
 			{
-				$this->form_validation->set_error_string('ÄúÎŞÈ¨×Ô¶¯¼ÓÈëÆå¾Ö£¡');
+				$this->form_validation->set_error_string('æ‚¨æ— æƒè‡ªåŠ¨åŠ å…¥æ£‹å±€ï¼');
 				throw new Exception();
 			}
 
@@ -329,7 +329,7 @@ class Table extends MY_Controller {
 			else
 			{
 				$this->OutputStatus = STATUS_NONE;
-				$this->OutputArray = 'Ã»ÓĞÆå¾Ö£¡';
+				$this->OutputArray = 'æ²¡æœ‰æ£‹å±€ï¼';
 			}
 		}
 		catch (Exception $e)
@@ -340,7 +340,7 @@ class Table extends MY_Controller {
 		$this->loadView('output');
 	}
 
-	// É¾³ıÆå¾Ö
+	// åˆ é™¤æ£‹å±€
 	function remove()
 	{
 		$this->load->library('form_validation');
@@ -351,9 +351,9 @@ class Table extends MY_Controller {
 		{
 			$this->form_validation->set_rules('style', 'style', 'trim|required');
 			$this->form_validation->set_rules('ver', 'ver', 'trim|required|integer');
-			$this->form_validation->set_rules('username', 'ÓÃ»§Ãû', 'trim|required|min_length[3]|max_length[15]');
-			$this->form_validation->set_rules('password', 'ÃÜÂë', 'trim|required|min_length[32]|max_length[32]');
-			$this->form_validation->set_rules('name', 'Æå¾ÖÃû', 'trim|required|min_length[1]|max_length[15]');
+			$this->form_validation->set_rules('username', 'ç”¨æˆ·å', 'trim|required|min_length[3]|max_length[15]');
+			$this->form_validation->set_rules('password', 'å¯†ç ', 'trim|required|min_length[32]|max_length[32]');
+			$this->form_validation->set_rules('name', 'æ£‹å±€å', 'trim|required|min_length[1]|max_length[15]');
 
 			if ($this->form_validation->run() == FALSE)
 			{
@@ -364,31 +364,31 @@ class Table extends MY_Controller {
 
 			if (!$this->user_model->checkServerPassword($get['username'], $get['style']))
 			{
-				$this->form_validation->set_error_string('·Ç·¨·ÃÎÊ£¡');
+				$this->form_validation->set_error_string('éæ³•è®¿é—®ï¼');
 				throw new Exception();
 			}
 
 			if (!$this->checkVersion($get['ver']))
 			{
-				$this->form_validation->set_error_string('¶Ô²»Æğ£¡ÄúµÄÈí¼ş°æ±¾¹ıµÍ£¬ÇëµÇÂ½ĞÒ¸£¼ÒÔ°BBS£¬ÏÂÔØ×îĞÂ°æ±¾£¡ÍøÖ·£ºhttp://bbs.ourhf.com');
+				$this->form_validation->set_error_string('å¯¹ä¸èµ·ï¼æ‚¨çš„è½¯ä»¶ç‰ˆæœ¬è¿‡ä½ï¼Œè¯·ç™»é™†å¹¸ç¦å®¶å›­BBSï¼Œä¸‹è½½æœ€æ–°ç‰ˆæœ¬ï¼ç½‘å€ï¼šhttp://bbs.ourhf.com');
 				throw new Exception();
 			}
 
 			if (!$this->user_model->checkUser($get['username'], $get['password']))
 			{
-				$this->form_validation->set_error_string('ÄúÎŞÈ¨É¾³ıÆå¾Ö£¡');
+				$this->form_validation->set_error_string('æ‚¨æ— æƒåˆ é™¤æ£‹å±€ï¼');
 				throw new Exception();
 			}
 
 			if ($this->table_model->remove($get['name'], $get['username']))
 			{
 				$this->OutputStatus = STATUS_OK;
-				$this->OutputArray = 'É¾³ı³É¹¦£¡';
+				$this->OutputArray = 'åˆ é™¤æˆåŠŸï¼';
 			}
 			else
 			{
 				$this->OutputStatus = STATUS_ERROR;
-				$this->OutputArray = '¶Ô²»Æğ£¡´ËÆå¾ÖÒÑ±»É¾³ı£¡';
+				$this->OutputArray = 'å¯¹ä¸èµ·ï¼æ­¤æ£‹å±€å·²è¢«åˆ é™¤ï¼';
 			}
 		}
 		catch (Exception $e)
@@ -399,7 +399,7 @@ class Table extends MY_Controller {
 		$this->loadView('output');
 	}
 
-	// ÍË³öÆå¾Ö
+	// é€€å‡ºæ£‹å±€
 	function quit()
 	{
 		$this->load->library('form_validation');
@@ -410,10 +410,10 @@ class Table extends MY_Controller {
 		{
 			$this->form_validation->set_rules('style', 'style', 'trim|required');
 			$this->form_validation->set_rules('ver', 'ver', 'trim|required|integer');
-			$this->form_validation->set_rules('username', 'ÓÃ»§Ãû', 'trim|required|min_length[3]|max_length[15]');
-			$this->form_validation->set_rules('password', 'ÃÜÂë', 'trim|required|min_length[32]|max_length[32]');
-			$this->form_validation->set_rules('name', 'Æå¾ÖÃû', 'trim|required|min_length[1]|max_length[15]');
-			$this->form_validation->set_rules('visitor', '·ÃÎÊÕß', 'trim|min_length[3]|max_length[15]');
+			$this->form_validation->set_rules('username', 'ç”¨æˆ·å', 'trim|required|min_length[3]|max_length[15]');
+			$this->form_validation->set_rules('password', 'å¯†ç ', 'trim|required|min_length[32]|max_length[32]');
+			$this->form_validation->set_rules('name', 'æ£‹å±€å', 'trim|required|min_length[1]|max_length[15]');
+			$this->form_validation->set_rules('visitor', 'è®¿é—®è€…', 'trim|min_length[3]|max_length[15]');
 
 			if ($this->form_validation->run() == FALSE)
 			{
@@ -424,31 +424,31 @@ class Table extends MY_Controller {
 
 			if (!$this->user_model->checkServerPassword($get['username'], $get['style']))
 			{
-				$this->form_validation->set_error_string('·Ç·¨·ÃÎÊ£¡');
+				$this->form_validation->set_error_string('éæ³•è®¿é—®ï¼');
 				throw new Exception();
 			}
 
 			if (!$this->checkVersion($get['ver']))
 			{
-				$this->form_validation->set_error_string('¶Ô²»Æğ£¡ÄúµÄÈí¼ş°æ±¾¹ıµÍ£¬ÇëµÇÂ½ĞÒ¸£¼ÒÔ°BBS£¬ÏÂÔØ×îĞÂ°æ±¾£¡ÍøÖ·£ºhttp://bbs.ourhf.com');
+				$this->form_validation->set_error_string('å¯¹ä¸èµ·ï¼æ‚¨çš„è½¯ä»¶ç‰ˆæœ¬è¿‡ä½ï¼Œè¯·ç™»é™†å¹¸ç¦å®¶å›­BBSï¼Œä¸‹è½½æœ€æ–°ç‰ˆæœ¬ï¼ç½‘å€ï¼šhttp://bbs.ourhf.com');
 				throw new Exception();
 			}
 
 			if (!$this->user_model->checkUser($get['username'], $get['password']))
 			{
-				$this->form_validation->set_error_string('ÄúÎŞÈ¨ÍË³öÆå¾Ö£¡');
+				$this->form_validation->set_error_string('æ‚¨æ— æƒé€€å‡ºæ£‹å±€ï¼');
 				throw new Exception();
 			}
 
 			if ($this->table_model->quit($get['name'], $get['username'], $get['visitor']))
 			{
 				$this->OutputStatus = STATUS_OK;
-				$this->OutputArray = 'ÍË³ö³É¹¦£¡';
+				$this->OutputArray = 'é€€å‡ºæˆåŠŸï¼';
 			}
 			else
 			{
 				$this->OutputStatus = STATUS_ERROR;
-				$this->OutputArray = '·Ç·¨ÍË³öÆå¾Ö£¡';
+				$this->OutputArray = 'éæ³•é€€å‡ºæ£‹å±€ï¼';
 			}
 		}
 		catch (Exception $e)
@@ -459,7 +459,7 @@ class Table extends MY_Controller {
 		$this->loadView('output');
 	}
 
-	// »ñÈ¡Æå¾ÖÏêÇé
+	// è·å–æ£‹å±€è¯¦æƒ…
 	function view()
 	{
 		$this->load->library('form_validation');
@@ -470,9 +470,9 @@ class Table extends MY_Controller {
 		{
 			$this->form_validation->set_rules('style', 'style', 'trim|required');
 			$this->form_validation->set_rules('ver', 'ver', 'trim|required|integer');
-			$this->form_validation->set_rules('username', 'ÓÃ»§Ãû', 'trim|required|min_length[3]|max_length[15]');
-			$this->form_validation->set_rules('password', 'ÃÜÂë', 'trim|required|min_length[32]|max_length[32]');
-			$this->form_validation->set_rules('name', 'Æå¾ÖÃû', 'trim|required|min_length[1]|max_length[15]');
+			$this->form_validation->set_rules('username', 'ç”¨æˆ·å', 'trim|required|min_length[3]|max_length[15]');
+			$this->form_validation->set_rules('password', 'å¯†ç ', 'trim|required|min_length[32]|max_length[32]');
+			$this->form_validation->set_rules('name', 'æ£‹å±€å', 'trim|required|min_length[1]|max_length[15]');
 
 			if ($this->form_validation->run() == FALSE)
 			{
@@ -483,13 +483,13 @@ class Table extends MY_Controller {
 
 			if (!$this->user_model->checkServerPassword($get['username'], $get['style']))
 			{
-				$this->form_validation->set_error_string('·Ç·¨·ÃÎÊ£¡');
+				$this->form_validation->set_error_string('éæ³•è®¿é—®ï¼');
 				throw new Exception();
 			}
 
 			if (!$this->checkVersion($get['ver']))
 			{
-				$this->form_validation->set_error_string('¶Ô²»Æğ£¡ÄúµÄÈí¼ş°æ±¾¹ıµÍ£¬ÇëµÇÂ½ĞÒ¸£¼ÒÔ°BBS£¬ÏÂÔØ×îĞÂ°æ±¾£¡ÍøÖ·£ºhttp://bbs.ourhf.com');
+				$this->form_validation->set_error_string('å¯¹ä¸èµ·ï¼æ‚¨çš„è½¯ä»¶ç‰ˆæœ¬è¿‡ä½ï¼Œè¯·ç™»é™†å¹¸ç¦å®¶å›­BBSï¼Œä¸‹è½½æœ€æ–°ç‰ˆæœ¬ï¼ç½‘å€ï¼šhttp://bbs.ourhf.com');
 				throw new Exception();
 			}
 
@@ -518,7 +518,7 @@ class Table extends MY_Controller {
 			else
 			{
 				$this->OutputStatus = STATUS_NONE;
-				$this->OutputArray = 'Ã»ÓĞÆå¾Ö£¡';
+				$this->OutputArray = 'æ²¡æœ‰æ£‹å±€ï¼';
 			}
 		}
 		catch (Exception $e)
@@ -529,7 +529,7 @@ class Table extends MY_Controller {
 		$this->loadView('output');
 	}
 
-	// ±à¼­Æå¾Ö
+	// ç¼–è¾‘æ£‹å±€
 	function edit()
 	{
 		$this->load->library('form_validation');
@@ -540,16 +540,16 @@ class Table extends MY_Controller {
 		{
 			$this->form_validation->set_rules('style', 'style', 'trim|required');
 			$this->form_validation->set_rules('ver', 'ver', 'trim|required|integer');
-			$this->form_validation->set_rules('username', 'ÓÃ»§Ãû', 'trim|required|min_length[3]|max_length[15]');
-			$this->form_validation->set_rules('password', 'ÃÜÂë', 'trim|required|min_length[32]|max_length[32]');
-			$this->form_validation->set_rules('creator', '´´½¨Õß', 'trim|required|min_length[3]|max_length[15]');
-			$this->form_validation->set_rules('nickname', 'êÇ³Æ', 'trim|max_length[15]');
-			$this->form_validation->set_rules('name', 'Æå¾ÖÃû', 'trim|required|min_length[1]|max_length[15]');
-			$this->form_validation->set_rules('type', 'Æå¾ÖÀàĞÍ', 'trim|required|integer');
-			$this->form_validation->set_rules('timer', 'Æå¾Ö¼ÆÊ±Æ÷', 'trim|required|integer');
-			$this->form_validation->set_rules('level', '½ú¼¶', 'trim|required|integer');
+			$this->form_validation->set_rules('username', 'ç”¨æˆ·å', 'trim|required|min_length[3]|max_length[15]');
+			$this->form_validation->set_rules('password', 'å¯†ç ', 'trim|required|min_length[32]|max_length[32]');
+			$this->form_validation->set_rules('creator', 'åˆ›å»ºè€…', 'trim|required|min_length[3]|max_length[15]');
+			$this->form_validation->set_rules('nickname', 'æ˜µç§°', 'trim|max_length[15]');
+			$this->form_validation->set_rules('name', 'æ£‹å±€å', 'trim|required|min_length[1]|max_length[15]');
+			$this->form_validation->set_rules('type', 'æ£‹å±€ç±»å‹', 'trim|required|integer');
+			$this->form_validation->set_rules('timer', 'æ£‹å±€è®¡æ—¶å™¨', 'trim|required|integer');
+			$this->form_validation->set_rules('level', 'æ™‹çº§', 'trim|required|integer');
 			$this->form_validation->set_rules('lanip', 'IP', 'trim|max_length[15]');
-			$this->form_validation->set_rules('port', '¶Ë¿Ú', 'trim|required|integer');
+			$this->form_validation->set_rules('port', 'ç«¯å£', 'trim|required|integer');
 
 			if ($this->form_validation->run() == FALSE)
 			{
@@ -560,19 +560,19 @@ class Table extends MY_Controller {
 
 			if (!$this->user_model->checkServerPassword($get['username'], $get['style']))
 			{
-				$this->form_validation->set_error_string('·Ç·¨·ÃÎÊ£¡');
+				$this->form_validation->set_error_string('éæ³•è®¿é—®ï¼');
 				throw new Exception();
 			}
 
 			if (!$this->checkVersion($get['ver']))
 			{
-				$this->form_validation->set_error_string('¶Ô²»Æğ£¡ÄúµÄÈí¼ş°æ±¾¹ıµÍ£¬ÇëµÇÂ½ĞÒ¸£¼ÒÔ°BBS£¬ÏÂÔØ×îĞÂ°æ±¾£¡ÍøÖ·£ºhttp://bbs.ourhf.com');
+				$this->form_validation->set_error_string('å¯¹ä¸èµ·ï¼æ‚¨çš„è½¯ä»¶ç‰ˆæœ¬è¿‡ä½ï¼Œè¯·ç™»é™†å¹¸ç¦å®¶å›­BBSï¼Œä¸‹è½½æœ€æ–°ç‰ˆæœ¬ï¼ç½‘å€ï¼šhttp://bbs.ourhf.com');
 				throw new Exception();
 			}
 
 			if (!$this->user_model->checkUser($get['creator'], $get['password']))
 			{
-				$this->form_validation->set_error_string('ÄúÎŞÈ¨ĞŞ¸ÄÆå¾Ö£¡');
+				$this->form_validation->set_error_string('æ‚¨æ— æƒä¿®æ”¹æ£‹å±€ï¼');
 				throw new Exception();
 			}
 
@@ -580,7 +580,7 @@ class Table extends MY_Controller {
 
 			if (!$result)
 			{
-				$this->form_validation->set_error_string('ÄúÎŞÈ¨ĞŞ¸ÄÆå¾Ö£¡');
+				$this->form_validation->set_error_string('æ‚¨æ— æƒä¿®æ”¹æ£‹å±€ï¼');
 				throw new Exception();
 			}
 
@@ -609,7 +609,7 @@ class Table extends MY_Controller {
 			else
 			{
 				$this->OutputStatus = STATUS_NONE;
-				$this->OutputArray = 'Ã»ÓĞÆå¾Ö£¡';
+				$this->OutputArray = 'æ²¡æœ‰æ£‹å±€ï¼';
 			}
 		}
 		catch (Exception $e)

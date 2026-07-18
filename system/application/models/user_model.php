@@ -1,6 +1,6 @@
 <?php
 
-// ÓÃ»§ Ä£ÐÍ
+// ç”¨æˆ· æ¨¡åž‹
 
 class User_model extends Model
 {
@@ -9,7 +9,7 @@ class User_model extends Model
         parent::Model();
     }
 
-	// È¡µÃ²¢ÉèÖÃ°²È«×Ö·û´®
+	// å–å¾—å¹¶è®¾ç½®å®‰å…¨å­—ç¬¦ä¸²
 	function makeSecurity($name)
 	{
 		$this->db->select('UserName')->from('user')->where('UserName', $name);
@@ -42,7 +42,7 @@ class User_model extends Model
  		}
 	}
 
-	// ¼ì²éÄ³ÓÃ»§µÄ°²È«×Ö·û´®
+	// æ£€æŸ¥æŸç”¨æˆ·çš„å®‰å…¨å­—ç¬¦ä¸²
 	function checkServerPassword($username, $text)
 	{
 		$this->db->select('Security1,Security2')->from('user')->where('UserName', $username);
@@ -60,7 +60,7 @@ class User_model extends Model
  		}
 	}
 
-	// ¼ì²éÓÃ»§µÄÓÃ»§ÃûºÍÃÜÂëÊÇ·ñÆ¥Åä
+	// æ£€æŸ¥ç”¨æˆ·çš„ç”¨æˆ·åå’Œå¯†ç æ˜¯å¦åŒ¹é…
 	function checkUser($username, $password)
 	{
 		$this->db->select('count(id) as count')->from('user')->where('UserName', $username)->where('Password', $password);
@@ -70,7 +70,7 @@ class User_model extends Model
  		return ($row['count'] > 0);
 	}
 
-	// ¼ì²é Email ÊÇ·ñÒÑ×¢²á
+	// æ£€æŸ¥ Email æ˜¯å¦å·²æ³¨å†Œ
 	function checkEmail($username, $email)
 	{
 		$this->db->select('count(id) as count')->from('user')->where('UserName <>', $username)->where('Email', $email);
@@ -80,7 +80,7 @@ class User_model extends Model
  		return ($row['count'] > 0);
 	}
 
-	// ¼ì²éÓÃ»§ÊÇ·ñ´æÔÚ
+	// æ£€æŸ¥ç”¨æˆ·æ˜¯å¦å­˜åœ¨
 	function checkUserExist($username)
 	{
 		$this->db->select('count(id) as count')->from('user')->where('UserName', $username);
@@ -90,16 +90,16 @@ class User_model extends Model
  		return ($row['count'] > 0);
 	}
 
-	// É¾³ý¸º·ÖÓÃ»§
+	// åˆ é™¤è´Ÿåˆ†ç”¨æˆ·
 	function removeUserByScore($score = 0)
 	{
 		$this->db->delete('user', array('Score <' => $score));
 	}
 
-	// µÇÂ½
+	// ç™»é™†
 	function login($username, $password, $lanip, $port)
 	{
-		// ²úÉú°²È«Âë£¬ÓÃÓÚµÇÂ½ÒÔºóµÄ²Ù×÷
+		// äº§ç”Ÿå®‰å…¨ç ï¼Œç”¨äºŽç™»é™†ä»¥åŽçš„æ“ä½œ
 		if ($this->makeSecurity($username))
 		{
 			$this->db->select('*')->from('user')->where('UserName', $username)->where('Password', $password);
@@ -155,7 +155,7 @@ class User_model extends Model
 				$this->db->where('UserName', $username);
 				$this->db->update('user', $data);
 
-				// 100 ÌìÎ´µÇÂ½Õß£¬ÓÃ»§Êý¾Ý½«±»É¾³ý£¡
+				// 100 å¤©æœªç™»é™†è€…ï¼Œç”¨æˆ·æ•°æ®å°†è¢«åˆ é™¤ï¼
 				//$this->db->delete('user', array('DATE_ADD(LastLogin,INTERVAL 100 DAY)<' => date('Y-m-d H:i:s')));
 
 				$ret = array(
@@ -180,7 +180,7 @@ class User_model extends Model
 
 				if ($reduce)
 				{
-					$ret[] = 'Çë×¢Òâ£ºÓÉÓÚÄúÓÖ¶ÏÏßÁË 2 ´Î£¬ËùÒÔ¿Û³ý 1 ·Ö£¡ µ±Ç°·ÖÊý: ' . $row['Score'];
+					$ret[] = 'è¯·æ³¨æ„ï¼šç”±äºŽæ‚¨åˆæ–­çº¿äº† 2 æ¬¡ï¼Œæ‰€ä»¥æ‰£é™¤ 1 åˆ†ï¼ å½“å‰åˆ†æ•°: ' . $row['Score'];
 				}
 	 		}
 	 		else
@@ -201,7 +201,7 @@ class User_model extends Model
 		return $ret;
 	}
 
-	// ×¢²á
+	// æ³¨å†Œ
 	function register($param)
 	{
 		$this->db->select('*')->from('user')->where('UserName', $param['username'])->or_where('Email', $param['email']);
@@ -243,10 +243,10 @@ class User_model extends Model
  		}
 	}
 
-	// ÍË³ö
+	// é€€å‡º
 	function logout($username, $password)
 	{
-		// É¾³ý 30 ·ÖÖÓ²»»î¶¯µÄÈË
+		// åˆ é™¤ 30 åˆ†é’Ÿä¸æ´»åŠ¨çš„äºº
 		$CI = get_instance();
 		$CI->load->model('online_model');
 		$CI->online_model->removeInactive();
@@ -273,10 +273,10 @@ class User_model extends Model
  		}
 	}
 
-	// È¡ÓÃ»§×ÊÁÏ
+	// å–ç”¨æˆ·èµ„æ–™
 	function get($username)
 	{
-		// É¾³ý 30 ·ÖÖÓ²»»î¶¯µÄÈË
+		// åˆ é™¤ 30 åˆ†é’Ÿä¸æ´»åŠ¨çš„äºº
 		$CI = get_instance();
 		$CI->load->model('online_model');
 		$CI->online_model->removeInactive();
@@ -295,10 +295,10 @@ class User_model extends Model
  		}
 	}
 
-	// ±à¼­ÓÃ»§×ÊÁÏ
+	// ç¼–è¾‘ç”¨æˆ·èµ„æ–™
 	function edit($param)
 	{
-		// É¾³ý 30 ·ÖÖÓ²»»î¶¯µÄÈË
+		// åˆ é™¤ 30 åˆ†é’Ÿä¸æ´»åŠ¨çš„äºº
 		$CI = get_instance();
 		$CI->load->model('online_model');
 		$CI->online_model->removeInactive();

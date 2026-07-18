@@ -1,6 +1,6 @@
 <?php
 
-// ÓÃ»§ÔÚÏß Ä£ÐÍ
+// ç”¨æˆ·åœ¨çº¿ æ¨¡åž‹
 
 class Online_model extends Model
 {
@@ -28,7 +28,7 @@ class Online_model extends Model
 
 	}
 
-	// É¾³ý KICK_TIME ·ÖÖÓ²»»î¶¯µÄÈË
+	// åˆ é™¤ KICK_TIME åˆ†é’Ÿä¸æ´»åŠ¨çš„äºº
 	function removeInactive()
 	{
 		$this->db->delete('online', array('DATE_ADD(LastTime,INTERVAL ' . KICK_TIME .' MINUTE)<' => date('Y-m-d H:i:s')));

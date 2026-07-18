@@ -1,6 +1,6 @@
 <?php
 
-// 棋局 模型
+// 妫嬪眬 妯″瀷
 
 class Table_model extends Model
 {
@@ -9,13 +9,13 @@ class Table_model extends Model
         parent::Model();
     }
 
-	// 删除 KICK_TIME 分钟不活动的棋局
+	// 鍒犻櫎 KICK_TIME 鍒嗛挓涓嶆椿鍔ㄧ殑妫嬪眬
 	function removeInactive()
 	{
 		$this->db->delete('table', array('DATE_ADD(LastTime,INTERVAL ' . KICK_TIME .' MINUTE)<' => date('Y-m-d H:i:s')));
 	}
 
-	// 创建棋局
+	// 鍒涘缓妫嬪眬
 	function create($param)
 	{
 		$this->removeInactive();
@@ -66,7 +66,7 @@ class Table_model extends Model
  		}
 	}
 
-	// 获取棋局列表
+	// 鑾峰彇妫嬪眬鍒楄〃
 	function get($username)
 	{
 		$this->removeInactive();
@@ -89,7 +89,7 @@ class Table_model extends Model
  		}
 	}
 
-	// 加入棋局
+	// 鍔犲叆妫嬪眬
 	function join($name, $visitor, $visitor_name)
 	{
 		$this->removeInactive();
@@ -133,7 +133,7 @@ class Table_model extends Model
  		}
 	}
 
-	// 自动加入棋局
+	// 鑷姩鍔犲叆妫嬪眬
 	function autojoin($username)
 	{
 		$this->removeInactive();
@@ -157,7 +157,7 @@ class Table_model extends Model
  		}
 	}
 
-	// 删除棋局
+	// 鍒犻櫎妫嬪眬
 	function remove($name, $username)
 	{
 		$this->removeInactive();
@@ -180,7 +180,7 @@ class Table_model extends Model
  		}
 	}
 
-	// 退出棋局
+	// 閫�鍑烘灞�
 	function quit($name, $username, $visitor)
 	{
 		$this->removeInactive();
@@ -225,7 +225,7 @@ class Table_model extends Model
  		}
 	}
 
-	// 获取棋局详情
+	// 鑾峰彇妫嬪眬璇︽儏
 	function detail($name)
 	{
 		$this->removeInactive();
@@ -248,7 +248,7 @@ class Table_model extends Model
  		}
 	}
 
-	// 编辑棋局
+	// 缂栬緫妫嬪眬
 	function edit($param)
 	{
 		$this->removeInactive();

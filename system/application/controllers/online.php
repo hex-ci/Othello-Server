@@ -1,6 +1,6 @@
 <?php
 
-// ÓÃ»§ÔÚÏß¿ØÖÆÆ÷
+// ç”¨æˆ·åœ¨çº¿æ§åˆ¶å™¨
 class Online extends MY_Controller {
 
 	function __construct()
@@ -13,7 +13,7 @@ class Online extends MY_Controller {
 		$this->load->view('welcome_message');
 	}
 
-	// »ñÈ¡ÔÚÏßĞÅÏ¢
+	// è·å–åœ¨çº¿ä¿¡æ¯
 	function get()
 	{
 		$this->load->library('form_validation');
@@ -25,7 +25,7 @@ class Online extends MY_Controller {
 			$this->form_validation->set_rules('style', 'style', 'trim|required');
 			$this->form_validation->set_rules('ver', 'ver', 'trim|required|integer');
 
-			$this->form_validation->set_rules('username', 'ÓÃ»§Ãû', 'trim|required|min_length[3]|max_length[15]');
+			$this->form_validation->set_rules('username', 'ç”¨æˆ·å', 'trim|required|min_length[3]|max_length[15]');
 
 			if ($this->form_validation->run() == FALSE)
 			{
@@ -36,13 +36,13 @@ class Online extends MY_Controller {
 
 			if (!$this->user_model->checkServerPassword($get['username'], $get['style']))
 			{
-				$this->form_validation->set_error_string('·Ç·¨·ÃÎÊ£¡');
+				$this->form_validation->set_error_string('éæ³•è®¿é—®ï¼');
 				throw new Exception();
 			}
 
 			if (!$this->checkVersion($get['ver']))
 			{
-				$this->form_validation->set_error_string('¶Ô²»Æğ£¡ÄúµÄÈí¼ş°æ±¾¹ıµÍ£¬ÇëµÇÂ½ĞÒ¸£¼ÒÔ°BBS£¬ÏÂÔØ×îĞÂ°æ±¾£¡ÍøÖ·£ºhttp://bbs.ourhf.com');
+				$this->form_validation->set_error_string('å¯¹ä¸èµ·ï¼æ‚¨çš„è½¯ä»¶ç‰ˆæœ¬è¿‡ä½ï¼Œè¯·ç™»é™†å¹¸ç¦å®¶å›­BBSï¼Œä¸‹è½½æœ€æ–°ç‰ˆæœ¬ï¼ç½‘å€ï¼šhttp://bbs.ourhf.com');
 				throw new Exception();
 			}
 
@@ -70,7 +70,7 @@ class Online extends MY_Controller {
 			else
 			{
 				$this->OutputStatus = STATUS_NONE;
-				$this->OutputArray = 'Ã»ÓĞÓÃ»§ÔÚÏß£¡';
+				$this->OutputArray = 'æ²¡æœ‰ç”¨æˆ·åœ¨çº¿ï¼';
 			}
 		}
 		catch (Exception $e)

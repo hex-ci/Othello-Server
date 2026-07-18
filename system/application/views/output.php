@@ -8,12 +8,12 @@ if (is_array($Messages))
 	{
 		if (is_array($item))
 		{
-			// 多行数据
+			// 澶氳鏁版嵁
 			$data[] = implode('|', $item);
 		}
 		else
 		{
-			// 单行数据直接输出
+			// 鍗曡鏁版嵁鐩存帴杈撳嚭
 			echo implode('|', $Messages);
 			break;
 		}

@@ -1,6 +1,6 @@
 <?php
 
-// °²È«¿ØÖÆÆ÷
+// å®‰å…¨æŽ§åˆ¶å™¨
 class Security extends MY_Controller {
 
 	function __construct()
