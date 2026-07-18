@@ -1,15 +1,15 @@
 <?php  if (!defined('BASEPATH')) exit('No direct script access allowed');
 /*
 | -------------------------------------------------------------------
-| ÊµÓÃ¹¤¾ß¸¨Öúº¯Êý
+| å®žç”¨å·¥å…·è¾…åŠ©å‡½æ•°
 | -------------------------------------------------------------------
-| °üº¬³ÌÐòÖÐÓÃµ½µÄ×î³£ÓÃµÄº¯Êý¡£
+| åŒ…å«ç¨‹åºä¸­ç”¨åˆ°çš„æœ€å¸¸ç”¨çš„å‡½æ•°ã€‚
 |
 | 2008.7.10 by Hex
 |
 */
 
-// AzDG ¼ÓÃÜ
+// AzDG åŠ å¯†
 function AzDG_crypt($t, $key = '')
 {
 	//mt_srand((double)microtime()*1000000);
@@ -31,7 +31,7 @@ function AzDG_crypt($t, $key = '')
 	return base64_encode(AzDG_encode($v, $key));
 }
 
-// AzDG ½âÃÜ
+// AzDG è§£å¯†
 function AzDG_decrypt($t, $key = '')
 {
 	$t = AzDG_encode(base64_decode($t), $key);
@@ -48,7 +48,7 @@ function AzDG_decrypt($t, $key = '')
 	return $v;
 }
 
-// AzDG Ë½ÓÐ£¬Çë²»ÒªÊ¹ÓÃ
+// AzDG ç§æœ‰ï¼Œè¯·ä¸è¦ä½¿ç”¨
 function AzDG_encode($t, $key = '')
 {
 	if ($key)
@@ -76,7 +76,7 @@ function AzDG_encode($t, $key = '')
 	return $v;
 }
 
-// ÖÇÄÜÈ¡ÓÃ»§ IP µØÖ·
+// æ™ºèƒ½å–ç”¨æˆ· IP åœ°å€
 function getUserIp()
 {
 	$CI = get_instance();

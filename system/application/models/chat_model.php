@@ -1,6 +1,6 @@
 <?php
 
-// ÁÄÌì Ä£ÐÍ
+// èŠå¤© æ¨¡åž‹
 
 class Chat_model extends Model
 {
@@ -9,7 +9,7 @@ class Chat_model extends Model
         parent::Model();
     }
 
-	// É¾³ý CHAT_TIME ·ÖÖÓÒÔÇ°µÄÁÄÌìÐÅÏ¢
+	// åˆ é™¤ CHAT_TIME åˆ†é’Ÿä»¥å‰çš„èŠå¤©ä¿¡æ¯
 	function removeInactive()
 	{
 		$this->db->delete('chat', array('DATE_ADD(ChatDate,INTERVAL ' . CHAT_TIME .' MINUTE)<' => date('Y-m-d H:i:s')));

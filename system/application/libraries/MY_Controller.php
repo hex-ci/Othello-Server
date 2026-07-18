@@ -1,6 +1,6 @@
 <?php  if (!defined('BASEPATH')) exit('No direct script access allowed');
 /**
- * ÎÒµÄ Controller Àà
+ * æˆ‘çš„ Controller ç±»
  *
  */
 // ------------------------------------------------------------------------
@@ -28,7 +28,7 @@ class MY_Controller extends Controller
 		}
 	}
 
-	// ±ê×¼»¯×°ÔØÊÓÍ¼ÎÄ¼þ
+	// æ ‡å‡†åŒ–è£…è½½è§†å›¾æ–‡ä»¶
 	protected function loadView($name)
 	{
 		$this->load->view($name, array(

@@ -1,6 +1,6 @@
 <?php
 
-// Game Ä£ÐÍ
+// Game æ¨¡åž‹
 
 class Game_model extends Model
 {
@@ -116,10 +116,10 @@ class Game_model extends Model
 				$user_info['Score'] += SCORE_DRAW;
 				break;
 
-			// ÆäËüÖµ¶¼´ú±íÊä(GAME_LOSE)
+			// å…¶å®ƒå€¼éƒ½ä»£è¡¨è¾“(GAME_LOSE)
 			default:
 				$user_info['Lose']++;
-				// ×¢Òâ: ´ËÎª¼ÓÒ»¸ö¸ºÖµ(-2)
+				// æ³¨æ„: æ­¤ä¸ºåŠ ä¸€ä¸ªè´Ÿå€¼(-2)
 				$user_info['Score'] += SCORE_LOSE;
 				break;
 		}
@@ -138,7 +138,7 @@ class Game_model extends Model
 		$this->db->where('UserName', $username);
 		$this->db->update('user', $data);
 
-		// É¾³ý¸º·ÖÓÃ»§£¬ÔÝÊ±ÏÈ²»Ö´ÐÐÕâÌõ¹æ¶¨
+		// åˆ é™¤è´Ÿåˆ†ç”¨æˆ·ï¼Œæš‚æ—¶å…ˆä¸æ‰§è¡Œè¿™æ¡è§„å®š
 		//$this->user_model->removeUserByScore();
 
 		return array(
